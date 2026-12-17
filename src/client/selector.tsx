@@ -3,7 +3,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type {
   ComposerModelGroup, ComposerModelOption, ComposerModelProps, ComposerModelSelection, ComposerModelSnapshot,
   ComposerTeamSnapshot,
-} from '@dsh-plugin/dsh-loader/client';
+} from './composer-model.js';
 import { activeEffortIndex, effortStops, isUltraActive, planEffortChange, planTeamChange } from './effort.js';
 import type { EffortChoice, EffortPlan } from './effort.js';
 import { effortLabel, selectorWords } from './words.js';

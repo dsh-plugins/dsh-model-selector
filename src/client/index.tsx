@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from 'react';
-import { injectStyle, type ComposerModelOwner, type ComposerModelProps, type DshLoaderUi } from '@dsh-plugin/dsh-loader/client';
+import { mountPluginConfig } from '@dsh-plugin/dsh-config-api/client';
+import { createComposerModel, type ComposerModelOwner, type ComposerModelProps } from './composer-model.js';
 import { configId, isSelectorStyle, packageName, type SelectorStyle } from '../shared.js';
 import { ModelSelector } from './selector.js';
 import css from './selector.scss?inline';
 
 export const name = packageName;
-export const inject = ['dshLoaderUi', 'locale'];
+export const inject = ['locale', 'slots'];
 
 interface Locale {
   subscribe(listener: () => void): () => void;
@@ -13,16 +14,34 @@ interface Locale {
 }
 
 interface ClientContext extends ComposerModelOwner {
-  dshLoaderUi: DshLoaderUi;
   locale: Locale;
 }
 
+function injectStyle(owner: string, fileId: string, text: string): () => void {
+  const style = document.createElement('style');
+  style.dataset.plugin = owner;
+  style.dataset.pluginCss = `${owner}/${fileId}`;
+  style.textContent = text;
+  document.head.appendChild(style);
+  return () => { style.remove(); };
+}
+
 export function apply(ctx: ClientContext): void {
-  const { configClient, composerModel } = ctx.dshLoaderUi;
-  if (!configClient || !composerModel) {
-    console.warn(`[${name}] dsh-loader 未提供选择器或配置接口，保留原生模型选择器。`);
-    return;
-  }
+  const clientCtx: Parameters<typeof mountPluginConfig>[0] = {
+    ...(ctx.get('slots') ? { slots: ctx.get('slots') as Parameters<typeof mountPluginConfig>[0]['slots'] } : {}),
+    get: key => ctx.get(key),
+    inject: (names, cb) => ctx.inject([...names], scope => cb({
+      get: key => scope.get(key),
+      effect: fn => scope.effect(() => fn() ?? (() => {})),
+    })),
+    effect: fn => ctx.effect(() => fn() ?? (() => {})),
+  };
+  const mounted = mountPluginConfig(clientCtx, {
+    id: configId,
+    packageName: name,
+  });
+  const configClient = mounted.client;
+  const composerModel = createComposerModel();
   const locale = ctx.locale;
   const readConfig = () => configClient.read(configId);
   ctx.effect(() => {

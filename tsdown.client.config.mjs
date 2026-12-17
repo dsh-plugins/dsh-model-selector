@@ -4,7 +4,7 @@ import { compile } from 'sass';
 const name = '@dsh-plugin/dsh-model-selector';
 const stylesheet = fileURLToPath(new URL('./src/client/selector.scss', import.meta.url));
 const sassModule = '\0model-selector-styles';
-const external = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@dsh-plugin/dsh-loader/client'];
+const external = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@deepseek-ai/cordis'];
 
 export default {
   entry: { client: './src/client/index.tsx' },
@@ -15,7 +15,7 @@ export default {
   dts: false,
   clean: false,
   sourcemap: true,
-  deps: { neverBundle: external, alwaysBundle: specifier => !external.includes(specifier) },
+  deps: { neverBundle: external, alwaysBundle: specifier => !external.includes(specifier), onlyBundle: false },
   plugins: [{
     name: 'model-selector-sass',
     resolveId(source) {

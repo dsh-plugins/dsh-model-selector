@@ -1,9 +1,15 @@
-import { defineConfig } from '@dsh-plugin/dsh-loader/config';
-import type { CordisContext, HostAPI } from '@dsh-plugin/dsh-loader';
+import { defineConfig, registerPluginConfig } from '@dsh-plugin/dsh-config-api/host';
 import { configId, defaultStyle, packageName, styles } from './shared.js';
 
 export const name = packageName;
-export const inject = ['dshLoader'];
+export const inject: readonly string[] = [];
+
+interface HostContext {
+  baseUrl?: string;
+  get(key: string): unknown;
+  effect(fn: () => (() => void) | void, name?: string): unknown;
+  inject?(deps: readonly string[], callback: (ctx: HostContext) => void): void;
+}
 
 const labels = { normal: 'Normal', kimicode: 'KimiCode', codex: 'Codex', gugle: 'Gugle' } as const;
 const template = defineConfig({
@@ -21,6 +27,21 @@ const template = defineConfig({
   }],
 });
 
-export async function apply(ctx: CordisContext & { dshLoader: HostAPI }): Promise<void> {
-  await ctx.dshLoader.config.register(ctx, template);
+export async function apply(ctx: HostContext): Promise<void> {
+  const injectFn = ctx.inject;
+  const configCtx: Parameters<typeof registerPluginConfig>[0] = {
+    ...(ctx.baseUrl === undefined ? {} : { baseUrl: ctx.baseUrl }),
+    get: key => ctx.get(key),
+    ...(typeof injectFn === 'function'
+      ? {
+          inject: (names, cb) => injectFn.call(ctx, names, scope => cb({
+            ...(scope.baseUrl === undefined ? {} : { baseUrl: scope.baseUrl }),
+            get: key => scope.get(key),
+            effect: fn => scope.effect(() => fn() ?? (() => {})),
+          })),
+        }
+      : {}),
+    effect: fn => ctx.effect(() => fn() ?? (() => {})),
+  };
+  await registerPluginConfig(configCtx, template, { moduleUrl: import.meta.url });
 }

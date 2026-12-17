@@ -1,4 +1,4 @@
-import type { ComposerModelOption, ComposerModelSelection, ComposerTeamSnapshot } from '@dsh-plugin/dsh-loader/client';
+import type { ComposerModelOption, ComposerModelSelection, ComposerTeamSnapshot } from './composer-model.js';
 
 /** 将目录中的真实档位与默认、团队两种操作分开，避免与供应商档位 ID 冲突。 */
 export type EffortChoice =
