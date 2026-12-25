@@ -10,11 +10,16 @@
   },
   "homepage": "https://github.com/dsh-plugins/dsh-model-selector",
   "bugs": "https://github.com/dsh-plugins/dsh-model-selector/issues",
-  "keywords": ["dsh-plugin", "deepseek-harness", "model-selector", "agent-teams"],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "model-selector",
+    "agent-teams"
+  ],
   "packageManager": "pnpm@11.17.0",
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "main": "./lib/index.js",
   "exports": {
@@ -30,9 +35,19 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["lib", "cordis.patch.yml", "locale", "icon.svg", "README.zh_CN.md", "docs/gugle-layout.png", "dsh_pack/"],
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.zh_CN.md",
+    "docs/gugle-layout.png",
+    "dsh_pack/"
+  ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [
@@ -50,10 +65,10 @@
     "@dsh-plugin/dsh-config-api": "^0.1.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1"
+    "@deepseek-ai/cordis": "^4.2.2-alpha.3"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/cordis": "4.2.2-alpha.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
