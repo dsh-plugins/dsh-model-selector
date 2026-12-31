@@ -31,14 +31,13 @@ Open **Plugins → Model Selector**, expand the **模型选择器** configuratio
 
 ## Installation
 
-Requires DSH `0.2.2-rc.3` or later and [dsh-loader](https://github.com/dsh-plugins/dsh-loader). Browser-tested on DSH `0.2.2-rc.3` and `0.2.3-alpha.2`. Replace `web` if you use another DSH profile.
+Requires DSH `0.4.1-alpha.1` or later. Replace `web` if you use another DSH profile.
 
 ### Development channel on npm
 
 The `next` tag tracks builds from `main`. Version tags publish to `latest`.
 
 ```powershell
-dsh plugin --profile web add '@dsh-plugin/dsh-loader@2.0.0-dev.45160670240'
 dsh plugin --profile web add '@dsh-plugin/dsh-model-selector@next'
 ```
 
@@ -52,7 +51,6 @@ cd dsh-model-selector
 pnpm install --frozen-lockfile
 pnpm run build
 pnpm pack
-dsh plugin --profile web add '@dsh-plugin/dsh-loader@2.0.0-dev.45160670240'
 dsh plugin --profile web add ./dsh-plugin-dsh-model-selector-0.1.0.tgz
 ```
 

@@ -31,14 +31,13 @@
 
 ## 安装
 
-要求 DSH `0.2.2-rc.3` 或更新版本，以及 [dsh-loader](https://github.com/dsh-plugins/dsh-loader)。已在 DSH `0.2.2-rc.3` 和 `0.2.3-alpha.2` 的浏览器界面验证。使用其他 DSH 配置档案时，替换命令中的 `web`。
+要求 DSH `0.4.1-alpha.1` 或更新版本。使用其他 DSH 配置档案时，替换命令中的 `web`。
 
 ### 从 npm 安装开发版
 
 `next` 指向 `main` 的开发构建。版本标签发布到 `latest`。
 
 ```powershell
-dsh plugin --profile web add '@dsh-plugin/dsh-loader@2.0.0-dev.45160670240'
 dsh plugin --profile web add '@dsh-plugin/dsh-model-selector@next'
 ```
 
@@ -52,7 +51,6 @@ cd dsh-model-selector
 pnpm install --frozen-lockfile
 pnpm run build
 pnpm pack
-dsh plugin --profile web add '@dsh-plugin/dsh-loader@2.0.0-dev.45160670240'
 dsh plugin --profile web add ./dsh-plugin-dsh-model-selector-0.1.0.tgz
 ```
 
